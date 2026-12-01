@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --irinav-maroon: #75191A;
+  --irinav-cream: #F6EFDA;
+  --irinav-paper: #FAF7F0;
+  --irinav-gold: #BE9641;
+  --irinav-teal: #2A6964;
+  --irinav-olive: #696937;
+  --irinav-charcoal: #262624;
+}
+
+@layer base {
+  body {
+    font-family: 'Avenir Next', 'Avenir', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FAF7F0;
+    color: #262624;
+    overflow: hidden;
+  }
+}
+
+.font-brand-serif {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  letter-spacing: 0;
+}
+
+.font-brand-sans {
+  font-family: 'Avenir Next', 'Avenir', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Minimal warm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(117, 25, 26, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(117, 25, 26, 0.4);
+}
