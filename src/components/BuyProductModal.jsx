@@ -1,60 +1,13 @@
 import React from 'react';
-import { X, MapPin, Phone } from 'lucide-react';
+import { X, MapPin, Phone, ExternalLink } from 'lucide-react';
 import { IrinavLogo, KaraBorder } from './IrinavBrand';
-
-/**
- * Dummy QR Code SVG placeholder (clean, scannable-looking editorial QR graphic).
- * Replace with your real QR image by setting `product.qrUrl` in `src/data/products.js`
- * or dropping `public/qr-website.png`.
- */
-function DummyQrSvg() {
-  return (
-    <svg
-      viewBox="0 0 120 120"
-      className="h-40 w-40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Product QR Code Placeholder"
-    >
-      <rect width="120" height="120" rx="6" fill="#FFFFFF" />
-      {/* Top-left finder */}
-      <rect x="10" y="10" width="28" height="28" stroke="#262624" strokeWidth="4" />
-      <rect x="18" y="18" width="12" height="12" fill="#75191A" />
-      {/* Top-right finder */}
-      <rect x="82" y="10" width="28" height="28" stroke="#262624" strokeWidth="4" />
-      <rect x="90" y="18" width="12" height="12" fill="#75191A" />
-      {/* Bottom-left finder */}
-      <rect x="10" y="82" width="28" height="28" stroke="#262624" strokeWidth="4" />
-      <rect x="18" y="90" width="12" height="12" fill="#75191A" />
-      {/* Data modules */}
-      <rect x="48" y="12" width="6" height="6" fill="#262624" />
-      <rect x="60" y="12" width="6" height="6" fill="#262624" />
-      <rect x="48" y="24" width="12" height="6" fill="#262624" />
-      <rect x="66" y="24" width="6" height="12" fill="#262624" />
-      <rect x="12" y="48" width="12" height="6" fill="#262624" />
-      <rect x="30" y="48" width="6" height="18" fill="#262624" />
-      <rect x="12" y="60" width="6" height="12" fill="#262624" />
-      <rect x="24" y="66" width="12" height="6" fill="#262624" />
-      <rect x="48" y="48" width="24" height="24" rx="4" fill="#F6EFDA" stroke="#75191A" strokeWidth="2" />
-      <circle cx="56" cy="57" r="3" fill="#75191A" />
-      <path d="M55 64C58 64 62 66 65 62" stroke="#75191A" strokeWidth="2.5" strokeLinecap="round" />
-      <rect x="82" y="48" width="6" height="12" fill="#262624" />
-      <rect x="94" y="48" width="14" height="6" fill="#262624" />
-      <rect x="82" y="66" width="18" height="6" fill="#262624" />
-      <rect x="102" y="60" width="6" height="18" fill="#262624" />
-      <rect x="48" y="82" width="6" height="14" fill="#262624" />
-      <rect x="60" y="82" width="12" height="6" fill="#262624" />
-      <rect x="60" y="96" width="6" height="12" fill="#262624" />
-      <rect x="72" y="90" width="14" height="6" fill="#262624" />
-      <rect x="78" y="102" width="12" height="6" fill="#262624" />
-      <rect x="96" y="84" width="12" height="12" fill="#262624" />
-      <rect x="98" y="102" width="10" height="6" fill="#75191A" />
-    </svg>
-  );
-}
+import { WEBSITE_PRODUCTS_BASE } from '../data/products';
 
 export default function BuyProductModal({ isOpen, product, onClose }) {
   if (!isOpen || !product) return null;
+
+  const targetUrl = product.websiteUrl || WEBSITE_PRODUCTS_BASE;
+  const qrSrc = product.qrUrl || '/qr/all-products.png';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#262624]/60 backdrop-blur-[2px] p-6">
@@ -116,25 +69,27 @@ export default function BuyProductModal({ isOpen, product, onClose }) {
               </div>
             </div>
 
-            {/* Right: QR Code */}
+            {/* Right: Real Scannable Product QR Code */}
             <div className="sm:col-span-5 flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#F6EFDA] p-4 text-center">
               <div className="rounded-lg bg-white p-2.5 shadow-2xs border border-[#EAE3D2]">
-                {product.qrUrl ? (
-                  <img
-                    src={product.qrUrl}
-                    alt={`QR code for ${product.name}`}
-                    className="h-40 w-40 object-contain"
-                  />
-                ) : (
-                  <DummyQrSvg />
-                )}
+                <img
+                  src={qrSrc}
+                  alt={`QR code for ${product.name}`}
+                  className="h-40 w-40 object-contain"
+                />
               </div>
               <p className="mt-3 text-xs font-medium text-[#75191A]">
                 Scan to buy or view details
               </p>
-              <p className="mt-0.5 text-[11px] text-[#262624]/60 leading-snug">
-                Opens this piece on the Irinav Weavers website
-              </p>
+              <a
+                href={targetUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#262624]/65 hover:text-[#75191A] hover:underline"
+              >
+                <span>Open product page</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
           </div>
         </div>

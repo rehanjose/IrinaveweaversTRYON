@@ -41,10 +41,15 @@ export const PRODUCT_CATEGORIES = [
   },
 ];
 
+export const WEBSITE_PRODUCTS_BASE = 'https://irinaveweaverswebsite.vercel.app/products';
+
 export const IRINAVE_PRODUCTS = [
   // ─── KERALA MUNDU ──────────────────────────────────────────────────────
   {
     id: 'mundu-kasavu-gold',
+    websiteId: 'iw-mundu-01',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-mundu-01`,
+    qrUrl: '/qr/iw-mundu-01.png',
     category: 'mundu',
     name: 'Classic Kasavu Gold Mundu',
     weave: '100% Unbleached Cotton • 2" Zari Kara',
@@ -57,6 +62,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'mundu-festive-double',
+    websiteId: 'iw-mundu-02',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-mundu-02`,
+    qrUrl: '/qr/iw-mundu-02.png',
     category: 'mundu',
     name: 'Festive Tissue Kasavu Double Mundu',
     weave: 'Fine 80s Count Cotton • Antique Gold Border',
@@ -69,6 +77,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'mundu-kara-maroon',
+    websiteId: 'iw-mundu-03',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-mundu-03`,
+    qrUrl: '/qr/iw-mundu-03.png',
     category: 'mundu',
     name: 'Irinave Maroon Kara Mundu',
     weave: 'Unbleached Cotton • Woven Maroon & Gold Kara',
@@ -81,6 +92,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'mundu-charcoal-border',
+    websiteId: 'iw-mundu-04',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-mundu-04`,
+    qrUrl: '/qr/iw-mundu-04.png',
     category: 'mundu',
     name: 'Kora Grey & Charcoal Border Mundu',
     weave: 'Natural Kora Cotton • Minimalist Loom Edge',
@@ -95,6 +109,9 @@ export const IRINAVE_PRODUCTS = [
   // ─── HANDLOOM SAREES ───────────────────────────────────────────────────
   {
     id: 'saree-terracotta-temple',
+    websiteId: 'iw-saree-01',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-saree-01`,
+    qrUrl: '/qr/iw-saree-01.png',
     category: 'saree',
     name: 'Terracotta Temple-Border Saree',
     weave: 'Handspun Cotton • Traditional Kovil Border',
@@ -107,6 +124,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'saree-kasavu-heritage',
+    websiteId: 'iw-saree-02',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-saree-02`,
+    qrUrl: '/qr/iw-saree-02.png',
     category: 'saree',
     name: 'Irinave Kasavu Heritage Saree',
     weave: 'Unbleached Ivory Cotton • Pure Gold Pallu',
@@ -121,6 +141,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'saree-indigo-loom',
+    websiteId: 'iw-saree-03',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-saree-03`,
+    qrUrl: '/qr/iw-saree-03.png',
     category: 'saree',
     name: 'Neela Indigo Handloom Saree',
     weave: 'Vat-Dyed Indigo Cotton • Woven Pallu Stripes',
@@ -133,6 +156,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'saree-olive-forest',
+    websiteId: 'iw-saree-04',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-saree-04`,
+    qrUrl: '/qr/iw-saree-04.png',
     category: 'saree',
     name: 'Malabar Moss & Ivory Saree',
     weave: 'Organic Slub Cotton • Botanical Green Border',
@@ -147,6 +173,9 @@ export const IRINAVE_PRODUCTS = [
   // ─── HANDLOOM SHIRTS ───────────────────────────────────────────────────
   {
     id: 'shirt-natural-indigo',
+    websiteId: 'iw-shirt-01',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-shirt-01`,
+    qrUrl: '/qr/iw-shirt-01.png',
     category: 'shirt',
     name: 'Natural Indigo Slub Cotton Shirt',
     weave: 'Handwoven 60s Slub • Mandarin Collar',
@@ -159,6 +188,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'shirt-kasavu-ivory',
+    websiteId: 'iw-shirt-02',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-shirt-02`,
+    qrUrl: '/qr/iw-shirt-02.png',
     category: 'shirt',
     name: 'Kasavu Trim Off-White Shirt',
     weave: 'Unbleached Kora Cotton • Gold Placket Trim',
@@ -171,6 +203,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'shirt-terracotta-loom',
+    websiteId: 'iw-shirt-03',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-shirt-03`,
+    qrUrl: '/qr/iw-shirt-03.png',
     category: 'shirt',
     name: 'Laterite Terracotta Loom Shirt',
     weave: 'Breathable Malabar Cotton • Earth Weave',
@@ -183,6 +218,9 @@ export const IRINAVE_PRODUCTS = [
   },
   {
     id: 'shirt-forest-slate',
+    websiteId: 'iw-shirt-04',
+    websiteUrl: `${WEBSITE_PRODUCTS_BASE}?highlight=iw-shirt-04`,
+    qrUrl: '/qr/iw-shirt-04.png',
     category: 'shirt',
     name: 'Malabar Pine Handloom Shirt',
     weave: 'Handwoven Double-Ply Cotton • Relaxed Cut',
