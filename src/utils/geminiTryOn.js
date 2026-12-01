@@ -33,6 +33,10 @@ export function getSavedApiKey() {
   }
 }
 
+export function isHostedProduction() {
+  return import.meta.env.PROD;
+}
+
 export function saveApiKey(key) {
   try {
     if (key && key.trim()) {
@@ -163,7 +167,8 @@ export async function generateVirtualTryOn({
   onStatus,
 }) {
   const key = (apiKey || getSavedApiKey()).trim();
-  if (!key) {
+  const useServerless = import.meta.env.PROD;
+  if (!key && !useServerless) {
     throw new Error('MISSING_API_KEY');
   }
 
@@ -197,12 +202,6 @@ export async function generateVirtualTryOn({
         : `Retrying with ${modelId}...`
     );
 
-    const endpoint = `/api/gemini/v1beta/models/${encodeURIComponent(
-      modelId
-    )}:generateContent?key=${encodeURIComponent(key)}`;
-
-    const headers = { 'Content-Type': 'application/json' };
-
     const payload = {
       contents: [
         {
@@ -233,20 +232,37 @@ export async function generateVirtualTryOn({
     };
 
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(payload),
-      });
+      const response = useServerless
+        ? await fetch('/api/tryon', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              modelId,
+              payload,
+              clientApiKey: key || undefined,
+            }),
+          })
+        : await fetch(
+            `/api/gemini/v1beta/models/${encodeURIComponent(
+              modelId
+            )}:generateContent?key=${encodeURIComponent(key)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            }
+          );
 
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         const msg = data?.error?.message || `HTTP ${response.status}`;
+        if (msg === 'MISSING_API_KEY') {
+          throw new Error('MISSING_API_KEY');
+        }
         if (response.status === 401 || response.status === 403) {
           throw new Error(`Invalid or unauthorized Gemini API key: ${msg}`);
         }
-        // Retry next model on 404 (model not found) or 429/503 (temporary capacity)
         lastError = new Error(`${modelId}: ${msg}`);
         continue;
       }

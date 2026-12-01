@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { getInitialProducts, loadCutoutProducts } from './data/products';
 import { instantLightBgCutout } from './utils/lightCutout';
-import { generateVirtualTryOn, getSavedApiKey } from './utils/geminiTryOn';
+import { generateVirtualTryOn, getSavedApiKey, isHostedProduction } from './utils/geminiTryOn';
 import KioskHomeScreen from './components/KioskHomeScreen';
 import KioskCaptureScreen from './components/KioskCaptureScreen';
 import KioskResultScreen from './components/KioskResultScreen';
@@ -20,7 +20,7 @@ export default function App() {
   const [mirroredDrape, setMirroredDrape] = useState(false); // Cultural side-mirror for Mundu & Sarees only
 
   // Modals
-  const [hasApiKey, setHasApiKey] = useState(() => Boolean(getSavedApiKey()));
+  const [hasApiKey, setHasApiKey] = useState(() => Boolean(getSavedApiKey()) || isHostedProduction());
   const [apiKeyModalOpen, setApiKeyModalOpen] = useState(false);
   const [buyModalOpen, setBuyModalOpen] = useState(false);
 
