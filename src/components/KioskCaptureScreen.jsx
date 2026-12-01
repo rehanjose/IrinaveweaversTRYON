@@ -6,6 +6,7 @@ import {
   Upload,
   RotateCcw,
   FlipHorizontal2,
+  QrCode,
 } from 'lucide-react';
 import { IrinavLogo, KaraBorder } from './IrinavBrand';
 
@@ -33,6 +34,7 @@ export default function KioskCaptureScreen({
   onChangeDrapeStyle,
   onBackHome,
   onConfirmPhoto,
+  onOpenBuyModal,
 }) {
   const videoRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -222,6 +224,15 @@ export default function KioskCaptureScreen({
                 </div>
               </div>
             )}
+
+            <button
+              type="button"
+              onClick={onOpenBuyModal}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-[#DDD5C1] bg-[#FAF7F0] py-2.5 text-xs font-medium text-[#75191A] hover:border-[#75191A] hover:bg-[#F6EFDA] transition cursor-pointer"
+            >
+              <QrCode className="h-3.5 w-3.5" />
+              <span>Product details &amp; QR</span>
+            </button>
           </div>
 
           <div className="rounded-xl border border-[#E7E0CE] bg-[#F6EFDA] px-5 py-4">

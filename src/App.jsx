@@ -256,6 +256,7 @@ export default function App() {
           onChangeDrapeStyle={(s) => handleChangeDrapeStyle(s, false)}
           onBackHome={() => setScreen('home')}
           onConfirmPhoto={handleConfirmPhoto}
+          onOpenBuyModal={() => setBuyModalOpen(true)}
         />
       )}
 
