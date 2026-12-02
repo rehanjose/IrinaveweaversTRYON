@@ -80,7 +80,7 @@ export const IRINAVE_PRODUCTS = [
     weave: 'Natural Kora Cotton • Minimalist Loom Edge',
     price: '₹1,320',
     loomHours: '11 hrs on pit-loom',
-    defaultFit: 'folded',
+    defaultFit: 'full',
     src: '/garments/04-mundu-kora-grey-charcoal-border.png',
   },
 

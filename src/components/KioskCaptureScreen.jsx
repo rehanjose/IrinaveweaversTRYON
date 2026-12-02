@@ -198,33 +198,6 @@ export default function KioskCaptureScreen({
             </div>
             <p className="mt-1 text-xs text-[#262624]/60">{product?.weave}</p>
 
-            {/* Mundu Full vs Half-Folded Option */}
-            {product?.category === 'mundu' && (
-              <div className="mt-4 border-t border-[#EAE3D2] pt-3.5">
-                <span className="block text-xs font-medium text-[#262624]/70 mb-2">
-                  Drape length
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { id: 'full', label: 'Full length' },
-                    { id: 'folded', label: 'Half-folded' },
-                  ].map((opt) => (
-                    <button
-                      key={opt.id}
-                      onClick={() => onChangeDrapeStyle(opt.id)}
-                      className={`rounded-lg border py-2 text-xs font-medium transition cursor-pointer ${
-                        drapeStyle === opt.id
-                          ? 'border-[#75191A] bg-[#75191A] text-[#F6EFDA]'
-                          : 'border-[#DDD5C1] bg-[#FAF7F0] text-[#262624] hover:border-[#75191A]/50'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             <button
               type="button"
               onClick={onOpenBuyModal}

@@ -106,7 +106,7 @@ export default function App() {
   const launchCaptureForProduct = useCallback(
     (product) => {
       setActiveProductId(product.id);
-      setDrapeStyle(product.defaultFit === 'folded' ? 'folded' : 'full');
+      setDrapeStyle('full');
       setMirroredDrape(false);
 
       if (cameraStream && cameraStream.active) {
@@ -166,11 +166,10 @@ export default function App() {
 
   const handleSelectAnotherProduct = useCallback(
     (nextProduct) => {
-      const nextStyle = nextProduct.defaultFit === 'folded' ? 'folded' : 'full';
       setActiveProductId(nextProduct.id);
-      setDrapeStyle(nextStyle);
+      setDrapeStyle('full');
       setMirroredDrape(false);
-      runTryOnGeneration(capturedPhotoUrl, nextProduct, nextStyle, false, false);
+      runTryOnGeneration(capturedPhotoUrl, nextProduct, 'full', false, false);
     },
     [capturedPhotoUrl, runTryOnGeneration]
   );

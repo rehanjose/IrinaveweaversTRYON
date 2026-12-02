@@ -152,33 +152,6 @@ export default function KioskResultScreen({
             </div>
             <p className="mt-1 text-xs text-[#262624]/60">{product?.weave}</p>
 
-            {product?.category === 'mundu' && (
-              <div className="mt-4 border-t border-[#EAE3D2] pt-3">
-                <span className="block text-xs font-medium text-[#262624]/70 mb-2">
-                  Drape length
-                </span>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {[
-                    { id: 'full', label: 'Full length' },
-                    { id: 'folded', label: 'Half-folded' },
-                  ].map((opt) => (
-                    <button
-                      key={opt.id}
-                      disabled={isGenerating}
-                      onClick={() => onChangeDrapeStyle(opt.id, true)}
-                      className={`rounded-lg border py-1.5 text-xs font-medium transition cursor-pointer ${
-                        drapeStyle === opt.id
-                          ? 'border-[#75191A] bg-[#75191A] text-[#F6EFDA]'
-                          : 'border-[#DDD5C1] bg-[#FAF7F0] text-[#262624] hover:border-[#75191A]/50'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {resultImageUrl && !isGenerating && (
               <div className="mt-4 border-t border-[#EAE3D2] pt-4 flex flex-col gap-2">
                 <button
